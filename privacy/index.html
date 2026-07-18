@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>プライバシーポリシー — 英単語カード</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+    line-height: 1.8; color: #1a1a1a; background: #fff;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.4rem; border-bottom: 1px solid rgba(128,128,128,.25); padding-bottom: 0.3rem; }
+  h3 { font-size: 1.02rem; margin-top: 1.6rem; }
+  a { color: #2563eb; word-break: break-all; }
+  .meta { font-size: 0.9rem; opacity: 0.7; }
+  .note { background: rgba(37,99,235,.07); border-left: 3px solid #2563eb; padding: 0.6rem 0.9rem; border-radius: 4px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; margin: 0.5rem 0; font-size: 0.92rem; }
+  th, td { border: 1px solid rgba(128,128,128,.3); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+  th { background: rgba(128,128,128,.08); }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  footer { margin-top: 3rem; font-size: 0.85rem; opacity: 0.6; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e5e5; background: #111; }
+    a { color: #60a5fa; }
+    .note { background: rgba(96,165,250,.1); border-left-color: #60a5fa; }
+  }
+</style>
+</head>
+<body>
+  <h1>プライバシーポリシー</h1>
+  <p class="meta">最終更新日: 2026年7月18日 ／ バージョン 1.0</p>
+
+  <h2>1. 事業者情報</h2>
+  <ul>
+    <li>名称: 英単語カード</li>
+    <li>お問い合わせ: <a href="mailto:vocab-app-info@googlegroups.com">vocab-app-info@googlegroups.com</a></li>
+  </ul>
+
+  <h2>2. 収集する情報</h2>
+  <p>本アプリが取り扱う情報は以下のとおりです。学習データは原則として<strong>お使いの端末内にのみ</strong>保存されます。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>情報</th><th>保存場所</th><th>目的</th></tr></thead>
+    <tbody>
+      <tr><td>登録した単語・意味・例文</td><td>端末内（ローカル）</td><td>SRS 学習機能の提供</td></tr>
+      <tr><td>復習履歴（評価値・日時）</td><td>端末内（ローカル）</td><td>SM-2 アルゴリズムによる復習最適化</td></tr>
+      <tr><td>学習目標・CEFR レベル（任意入力）</td><td>端末内（ローカル）</td><td>学習体験・AI 推薦の精度向上</td></tr>
+      <tr><td>匿名の端末識別子（デバイス ID）</td><td>端末内 + サーバー</td><td>AI 推薦機能の利用回数制限（不正利用防止）</td></tr>
+      <tr><td>AI 推薦の利用ログ（利用日時・回数・プラン種別）</td><td>サーバー（Supabase）</td><td>利用回数制限・不具合調査</td></tr>
+      <tr><td>クラッシュレポート（スタックトレース）</td><td>サーバー（Sentry）</td><td>アプリ安定性の改善</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">端末識別子は匿名の内部 ID であり、氏名・メールアドレス・電話番号などお客様個人を特定する情報とは結び付いていません。</p>
+
+  <h2>3. 第三者への情報送信</h2>
+  <p>本アプリは以下の外部サービスにデータを送信します。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>サービス</th><th>送信・保存される情報</th><th>目的</th><th>送信先国</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>匿名デバイス ID・AI 利用ログ（利用日時・回数・プラン）</td><td>AI 推薦の中継・利用回数制限</td><td>米国・日本</td></tr>
+      <tr><td>Anthropic（Claude API）</td><td>苦手単語（単語・意味・難易度）・既存の登録単語・学習目標・CEFR レベル</td><td>AI 単語推薦の生成</td><td>米国</td></tr>
+      <tr><td>Sentry</td><td>クラッシュ時のスタックトレース</td><td>クラッシュ監視・品質改善</td><td>米国</td></tr>
+      <tr><td>Google AdMob</td><td>広告識別子（IDFA 等・ATT 許可時のみ）</td><td>広告配信</td><td>米国</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>AI 機能について（重要）</h3>
+  <p>AI 単語推薦機能では、間違えた単語・学習目標・CEFR レベルを Supabase の中継機能（Edge Functions）を経由して Anthropic の Claude API に送信します。<strong>氏名・メールアドレス等の個人を特定できる情報は送信しません。</strong> 送信した単語内容やプロンプトはサーバー側のデータベースには保存しません（保存するのは利用日時・回数などの利用ログのみです）。</p>
+
+  <h3>広告について</h3>
+  <p>広告は Google AdMob により配信されます。18 歳未満のお客様、および ATT（トラッキングの透明性）ダイアログで許可されなかった場合は、<strong>パーソナライズされていない広告</strong>のみを表示します（COPPA 準拠モードを有効化しています）。</p>
+
+  <h2>4. 未成年者のご利用について</h2>
+  <p>本アプリは 12 歳以上を対象としています。18 歳未満のお客様には、パーソナライズ広告を配信しません。13 歳未満の方がご利用になる場合は、保護者の同意のうえでご利用ください。</p>
+
+  <h2>5. 外国への第三者提供（個人情報保護法第 28 条）</h2>
+  <p>Supabase（米国）・Sentry（米国）・Anthropic（米国）・Google（米国）は日本国外に拠点を置くサービスです。各サービスの個人情報保護体制については以下をご確認ください。</p>
+  <ul>
+    <li>Supabase: <a href="https://supabase.com/privacy">https://supabase.com/privacy</a></li>
+    <li>Sentry: <a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></li>
+    <li>Anthropic: <a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a></li>
+    <li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+  </ul>
+
+  <h2>6. データの保持・削除</h2>
+  <ul>
+    <li><strong>ローカルデータ</strong>（単語・履歴・学習設定）は、本アプリをアンインストールすることでお使いの端末から完全に消去されます。現時点ではクラウド保存・アカウント登録の機能はありません。</li>
+    <li><strong>サーバー側の AI 利用ログ</strong>は、不正利用防止のため一定期間保持したのち削除します。削除をご希望の場合は、お使いの端末識別子とあわせて下記お問い合わせ先までご連絡ください。</li>
+    <li>将来クラウド同期機能を提供する際は、アカウント単位のデータ削除機能を別途ご案内します。</li>
+  </ul>
+
+  <h2>7. お問い合わせ</h2>
+  <p>プライバシーに関するご質問・データ削除のご依頼は <a href="mailto:vocab-app-info@googlegroups.com">vocab-app-info@googlegroups.com</a> までご連絡ください。</p>
+
+  <footer><a href="../">← 法的情報トップ</a> ／ © 2026 英単語カード</footer>
+</body>
+</html>
